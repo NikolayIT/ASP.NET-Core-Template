@@ -35,6 +35,16 @@
         }
 
         [Fact]
+        public async Task MissingPageShouldReturnStatusCode404WithNotFoundPage()
+        {
+            var client = this.server.CreateClient();
+            var response = await client.GetAsync("this-page-does-not-exist", TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            var responseContent = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            Assert.Contains("<title>Page not found", responseContent);
+        }
+
+        [Fact]
         public async Task TempDataMessageShouldReachTheNextPageBeforeCookieConsent()
         {
             // The external login callback stores the provider error in TempData and redirects to the login page,

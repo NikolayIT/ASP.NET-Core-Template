@@ -12,7 +12,7 @@ A ready-to-use, layered ASP.NET Core 11 MVC solution template with Identity, EF 
 ## What's Included
 
 - **.NET 11** solution in the new `.slnx` format, split into Common, Data, Services, Web and Tests layers
-- **ASP.NET Core MVC** with an `Administration` area restricted to the `Administrator` role
+- **ASP.NET Core MVC** with an `Administration` area restricted to the `Administrator` role and error pages for exceptions and status codes such as 404
 - **ASP.NET Core Identity** (default UI) with custom `ApplicationUser` and `ApplicationRole`
 - **Entity Framework Core** with SQL Server, migrations applied on startup and data seeding
 - **Generic repositories** with audit info (`CreatedOn`, `ModifiedOn`) and soft delete (`IsDeleted`, `DeletedOn`) handled automatically

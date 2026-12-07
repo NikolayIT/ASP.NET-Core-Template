@@ -124,6 +124,9 @@
                 app.UseHsts();
             }
 
+            // Shows a page for responses without a body, such as 404 Not Found, and keeps their status code
+            app.UseStatusCodePagesWithReExecute("/Home/HandleError", "?code={0}");
+
             app.UseHttpsRedirection();
             app.UseWebOptimizer();
             app.UseStaticFiles();

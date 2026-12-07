@@ -1,0 +1,8 @@
+﻿@model HandleErrorViewModel
+@{
+    this.ViewData["Title"] = this.Model.Title;
+}
+
+<h1>@this.Model.Title</h1>
+<p class="lead">@this.Model.Description</p>
+<a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Back to the home page</a>
