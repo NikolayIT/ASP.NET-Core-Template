@@ -33,5 +33,19 @@
             var response = await client.GetAsync("Identity/Account/Manage", TestContext.Current.CancellationToken);
             Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
         }
+
+        [Fact]
+        public async Task TempDataMessageShouldReachTheNextPageBeforeCookieConsent()
+        {
+            // The external login callback stores the provider error in TempData and redirects to the login page,
+            // which shows it. The client sends no consent cookie, as before the cookie consent banner is accepted.
+            var client = this.server.CreateClient();
+            var response = await client.GetAsync(
+                "Identity/Account/ExternalLogin?handler=Callback&remoteError=AccessDenied",
+                TestContext.Current.CancellationToken);
+            response.EnsureSuccessStatusCode();
+            var responseContent = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            Assert.Contains("Error from external provider: AccessDenied", responseContent);
+        }
     }
 }

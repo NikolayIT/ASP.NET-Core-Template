@@ -55,6 +55,14 @@
                     options.MinimumSameSitePolicy = SameSiteMode.None;
                 });
 
+            // TempData lives in a cookie, and the cookie policy drops non-essential cookies until the cookie consent
+            // banner is accepted, which would silently lose messages such as the Identity UI status messages.
+            services.Configure<CookieTempDataProviderOptions>(
+                options =>
+                {
+                    options.Cookie.IsEssential = true;
+                });
+
             services.AddControllersWithViews(
                 options =>
                 {
