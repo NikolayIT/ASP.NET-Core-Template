@@ -35,6 +35,10 @@
 
         private static void ConfigureServices(IServiceCollection services, IConfiguration configuration)
         {
+            // AddDefaultIdentity sets IdentityOptions.Stores.MaxLengthForKeys to 128, which IdentityDbContext reads
+            // from the application services. The design-time factory that dotnet ef uses has no such services, so
+            // the migrations keep the default nvarchar(450) keys and the runtime model never matches them exactly.
+            // The difference is harmless, but Migrate() would throw PendingModelChangesWarning, so it is ignored.
             services.AddDbContext<ApplicationDbContext>(
                 options => options.UseSqlServer(
                     configuration.GetConnectionString("DefaultConnection"),
