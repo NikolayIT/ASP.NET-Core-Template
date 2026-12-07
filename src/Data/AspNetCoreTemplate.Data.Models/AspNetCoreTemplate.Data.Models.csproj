@@ -10,5 +10,5 @@
   <ItemGroup>
     <ProjectReference Include="..\AspNetCoreTemplate.Data.Common\AspNetCoreTemplate.Data.Common.csproj" />
   </ItemGroup>
-  
+
 </Project>

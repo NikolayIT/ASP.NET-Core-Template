@@ -11,6 +11,7 @@
     <Project Path="Services/AspNetCoreTemplate.Services/AspNetCoreTemplate.Services.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
     <File Path=".globalconfig" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
