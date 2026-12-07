@@ -1,6 +1,6 @@
 # ASP.NET Core Template
 
-A ready-to-use, layered ASP.NET Core 10 MVC solution template with Identity, EF Core, the repository pattern, Mapster mappings, dependency injection, tests and StyleCop warnings fixed.
+A ready-to-use, layered ASP.NET Core 11 MVC solution template with Identity, EF Core, the repository pattern, Mapster mappings, dependency injection, tests and StyleCop warnings fixed.
 
 [![Build](https://github.com/NikolayIT/ASP.NET-Core-Template/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/NikolayIT/ASP.NET-Core-Template/actions/workflows/build.yml)
 [![NuGet](https://img.shields.io/nuget/v/AspNetCoreTemplate.svg)](https://www.nuget.org/packages/AspNetCoreTemplate)
@@ -11,7 +11,7 @@ A ready-to-use, layered ASP.NET Core 10 MVC solution template with Identity, EF 
 
 ## What's Included
 
-- **.NET 10** solution in the new `.slnx` format, split into Common, Data, Services, Web and Tests layers
+- **.NET 11** solution in the new `.slnx` format, split into Common, Data, Services, Web and Tests layers
 - **ASP.NET Core MVC** with an `Administration` area restricted to the `Administrator` role
 - **ASP.NET Core Identity** (default UI) with custom `ApplicationUser` and `ApplicationRole`
 - **Entity Framework Core** with SQL Server, migrations applied on startup and data seeding
@@ -39,8 +39,8 @@ A ready-to-use, layered ASP.NET Core 10 MVC solution template with Identity, EF 
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- SQL Server (LocalDB, Express, Developer or a Docker container)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
+- SQL Server (LocalDB, Express, Developer or a Docker container). EF Core 11 generates SQL for SQL Server 2022 by default, so on SQL Server 2019 or older (including LocalDB 2019) add `.UseCompatibilityLevel(150)` next to `CommandTimeout(180)` in `Program.cs`.
 - Visual Studio 2026, Visual Studio Code or JetBrains Rider (optional)
 
 ### Create a New Project
@@ -72,6 +72,8 @@ Alternatively, clone this repository and run the [TemplateRenamer](https://githu
    ```
 
    The database is created and migrated on startup and the seeders add the `Administrator` role and a sample setting.
+
+   Razor runtime compilation is obsolete in .NET 11, so to see view and code changes without restarting use Hot Reload: run `dotnet watch --project Web/YourProjectName.Web` instead, or start the app from Visual Studio or Rider.
 3. Register a user and add it to the `Administrator` role to access the administration area, for example:
 
    ```sql

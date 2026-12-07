@@ -2,6 +2,9 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <!-- SDK 11 gives every Web SDK project the Hot Reload browser tools module, and in a project that
+         references another web app it fails the Debug build ("scoped css bundles do not have matching endpoints"). -->
+    <EnableHotReloadInRuntimeConfigDevFile>false</EnableHotReloadInRuntimeConfigDevFile>
   </PropertyGroup>
 
   <ItemGroup>
