@@ -29,6 +29,7 @@
             return this.View(model);
         }
 
+        [HttpPost]
         public async Task<IActionResult> InsertSetting()
         {
             var random = new Random();
