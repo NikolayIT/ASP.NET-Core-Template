@@ -50,7 +50,7 @@
             var directories = Directory.GetDirectories(currentDirectory);
             foreach (var directory in directories)
             {
-                var newDirectoryName = directory.Replace(originalName, newName);
+                var newDirectoryName = Path.Combine(currentDirectory, Path.GetFileName(directory).Replace(originalName, newName));
                 if (newDirectoryName != directory)
                 {
                     Directory.Move(directory, newDirectoryName);
@@ -69,7 +69,7 @@
             var files = Directory.GetFiles(currentDirectory);
             foreach (var file in files)
             {
-                var newFileName = file.Replace(originalName, newName);
+                var newFileName = Path.Combine(currentDirectory, Path.GetFileName(file).Replace(originalName, newName));
                 if (newFileName != file)
                 {
                     Directory.Move(file, newFileName);
@@ -90,9 +90,13 @@
             {
                 if (!file.EndsWith(".exe") && !file.EndsWith(".dll") && !file.EndsWith(".runtimeconfig.json"))
                 {
+                    // Write only the files that contain the name. Saving the others as text would corrupt
+                    // the binary ones, such as favicon.ico.
                     var contents = File.ReadAllText(file);
-                    contents = contents.Replace(originalName, newName);
-                    File.WriteAllText(file, contents, Encoding.UTF8);
+                    if (contents.Contains(originalName))
+                    {
+                        File.WriteAllText(file, contents.Replace(originalName, newName), Encoding.UTF8);
+                    }
                 }
             }
 
