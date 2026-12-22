@@ -18,6 +18,9 @@
             return this.View();
         }
 
+        // The exception handler re-executes the failed request here with its original method, so this also runs for
+        // a POST without an antiforgery token (for example a webhook), which would be answered with 400 instead of 500.
+        [IgnoreAntiforgeryToken]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

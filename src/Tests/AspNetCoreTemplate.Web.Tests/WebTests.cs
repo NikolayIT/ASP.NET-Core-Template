@@ -57,5 +57,14 @@
             var responseContent = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
             Assert.Contains("Error from external provider: AccessDenied", responseContent);
         }
+
+        [Fact]
+        public async Task ErrorPageShouldAcceptPostRequestsWithoutAntiforgeryToken()
+        {
+            // The exception handler re-executes a failed request on this page with its original method.
+            var client = this.server.CreateClient();
+            var response = await client.PostAsync("Home/Error", content: null, TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
     }
 }
