@@ -90,18 +90,26 @@
                 .Entries()
                 .Where(e =>
                     e.Entity is IAuditInfo &&
-                    (e.State == EntityState.Added || e.State == EntityState.Modified));
+                    (e.State == EntityState.Added || e.State == EntityState.Modified))
+                .ToList();
 
             foreach (var entry in changedEntries)
             {
                 var entity = (IAuditInfo)entry.Entity;
-                if (entry.State == EntityState.Added && entity.CreatedOn == default)
-                {
-                    entity.CreatedOn = DateTime.UtcNow;
-                }
-                else
+                if (entry.State == EntityState.Modified)
                 {
                     entity.ModifiedOn = DateTime.UtcNow;
+
+                    // An entity that is rebuilt from a form and passed to Update() has no creation date,
+                    // and saving it would overwrite the stored one with 0001-01-01.
+                    if (entity.CreatedOn == default)
+                    {
+                        entry.Property(nameof(IAuditInfo.CreatedOn)).IsModified = false;
+                    }
+                }
+                else if (entity.CreatedOn == default)
+                {
+                    entity.CreatedOn = DateTime.UtcNow;
                 }
             }
         }
