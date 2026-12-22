@@ -79,6 +79,13 @@
         }
 
         [Fact]
+        public void RegisterMappingsShouldCreateTheCustomMappingsOnce()
+        {
+            // The view model implements two interfaces, which must not create its mappings twice.
+            Assert.Equal(1, SettingTestViewModel.CreateMappingsCalls);
+        }
+
+        [Fact]
         public void RegisterMappingsShouldBeReadyForEveryConcurrentCaller()
         {
             // MappingConfig keeps its state in static properties that the other tests have already filled,
@@ -122,6 +129,8 @@
 
         public class SettingTestViewModel : IMapFrom<Setting>, IHaveCustomMappings
         {
+            public static int CreateMappingsCalls { get; private set; }
+
             public int Id { get; set; }
 
             public string Name { get; set; }
@@ -130,6 +139,7 @@
 
             public void CreateMappings(Mapster.TypeAdapterConfig configuration)
             {
+                CreateMappingsCalls++;
                 configuration.NewConfig<Setting, SettingTestViewModel>()
                     .Map(m => m.NameAndValue, x => x.Name + " = " + x.Value);
             }
