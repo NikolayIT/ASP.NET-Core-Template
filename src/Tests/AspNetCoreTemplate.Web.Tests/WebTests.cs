@@ -66,5 +66,15 @@
             var response = await client.PostAsync("Home/Error", content: null, TestContext.Current.CancellationToken);
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         }
+
+        [Fact]
+        public async Task CookieConsentShouldBeRememberedWithoutHttps()
+        {
+            // Browsers reject SameSite=None cookies on plain HTTP, and the banner would be back on the next page.
+            var client = this.server.CreateClient();
+            var responseContent = await client.GetStringAsync("/", TestContext.Current.CancellationToken);
+            Assert.Contains("data-cookie-string=", responseContent);
+            Assert.DoesNotContain("samesite=none", responseContent);
+        }
     }
 }
