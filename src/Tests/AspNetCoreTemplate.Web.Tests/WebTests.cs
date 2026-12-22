@@ -1,9 +1,16 @@
 ﻿namespace AspNetCoreTemplate.Web.Tests
 {
+    using System;
     using System.Net;
+    using System.Security.Claims;
     using System.Threading.Tasks;
 
+    using AspNetCoreTemplate.Common;
+    using AspNetCoreTemplate.Data.Models;
+
+    using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Mvc.Testing;
+    using Microsoft.Extensions.DependencyInjection;
 
     using Xunit;
 
@@ -75,6 +82,29 @@
             var responseContent = await client.GetStringAsync("/", TestContext.Current.CancellationToken);
             Assert.Contains("data-cookie-string=", responseContent);
             Assert.DoesNotContain("samesite=none", responseContent);
+        }
+
+        [Fact]
+        public async Task UserShouldBeDeletedWithTheirRolesClaimsLoginsAndTokens()
+        {
+            var user = new ApplicationUser { UserName = $"{Guid.NewGuid()}@example.com" };
+            using (var scope = this.server.Services.CreateScope())
+            {
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+                await userManager.CreateAsync(user);
+                await userManager.AddToRoleAsync(user, GlobalConstants.AdministratorRoleName);
+                await userManager.AddClaimAsync(user, new Claim("type", "value"));
+                await userManager.AddLoginAsync(user, new UserLoginInfo("provider", user.Id, "Provider"));
+                await userManager.ResetAuthenticatorKeyAsync(user);
+            }
+
+            // The new scope does not track the rows from above, as in the request of the "Delete personal data" page.
+            using (var scope = this.server.Services.CreateScope())
+            {
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+                var result = await userManager.DeleteAsync(await userManager.FindByIdAsync(user.Id));
+                Assert.True(result.Succeeded);
+            }
         }
     }
 }

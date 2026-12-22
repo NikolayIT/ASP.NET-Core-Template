@@ -9,6 +9,7 @@
     using AspNetCoreTemplate.Data.Common.Models;
     using AspNetCoreTemplate.Data.Models;
 
+    using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
     using Microsoft.EntityFrameworkCore;
 
@@ -67,8 +68,10 @@
                 method.Invoke(null, new object[] { builder });
             }
 
-            // Disable cascade delete
+            // Disable cascade delete, except in the tables of ASP.NET Core Identity. They hold the claims, logins,
+            // roles and tokens of the users, and a user who has any of them could not be deleted otherwise.
             var foreignKeys = entityTypes
+                .Where(e => e.ClrType.Assembly != typeof(IdentityUserRole<>).Assembly)
                 .SelectMany(e => e.GetForeignKeys().Where(f => f.DeleteBehavior == DeleteBehavior.Cascade));
             foreach (var foreignKey in foreignKeys)
             {

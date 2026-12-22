@@ -35,8 +35,8 @@ jobs:
       - name: Build
         run: dotnet build src/AspNetCoreTemplate.slnx -c Release --no-restore
 
-      # AspNetCoreTemplate.Web.Tests is excluded: its two example tests boot the
-      # whole app through WebApplicationFactory, which connects to SQL Server.
+      # AspNetCoreTemplate.Web.Tests is excluded: its tests boot the whole app
+      # through WebApplicationFactory, which connects to SQL Server.
       # Run them locally against a database.
       # The tests run on Microsoft Testing Platform, which src/global.json turns
       # on for dotnet test, so this step has to run from the src folder.
