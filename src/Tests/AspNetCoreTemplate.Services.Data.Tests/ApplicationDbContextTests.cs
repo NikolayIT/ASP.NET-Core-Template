@@ -4,6 +4,7 @@
     using System.Threading.Tasks;
 
     using AspNetCoreTemplate.Data;
+    using AspNetCoreTemplate.Data.Common.Models;
     using AspNetCoreTemplate.Data.Models;
     using AspNetCoreTemplate.Data.Repositories;
 
@@ -52,7 +53,39 @@
             Assert.Null(importedSetting.ModifiedOn);
         }
 
+        [Fact]
+        public async Task DeletedEntitiesShouldBeHiddenInAnInheritanceHierarchy()
+        {
+            using var dbContext = new InheritanceDbContext(GetOptions("InheritanceTestDb"));
+            dbContext.Add(new Dog());
+            dbContext.Add(new Dog { IsDeleted = true });
+            await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
+
+            Assert.Equal(1, await dbContext.Set<Animal>().CountAsync(TestContext.Current.CancellationToken));
+            Assert.Equal(1, await dbContext.Set<Dog>().CountAsync(TestContext.Current.CancellationToken));
+        }
+
         private static DbContextOptions<ApplicationDbContext> GetOptions(string databaseName) =>
             new DbContextOptionsBuilder<ApplicationDbContext>().UseInMemoryDatabase(databaseName).Options;
+
+        private class InheritanceDbContext : ApplicationDbContext
+        {
+            public InheritanceDbContext(DbContextOptions<ApplicationDbContext> options)
+                : base(options)
+            {
+            }
+
+            public DbSet<Animal> Animals { get; set; }
+
+            public DbSet<Dog> Dogs { get; set; }
+        }
+
+        private class Animal : BaseDeletableModel<int>
+        {
+        }
+
+        private class Dog : Animal
+        {
+        }
     }
 }

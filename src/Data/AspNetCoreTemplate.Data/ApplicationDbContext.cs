@@ -56,9 +56,11 @@
 
             var entityTypes = builder.Model.GetEntityTypes().ToList();
 
-            // Set global query filter for not deleted entities only
+            // Set global query filter for not deleted entities only. In an inheritance hierarchy EF Core accepts
+            // the filter only on the base entity, from where it applies to the derived ones as well.
             var deletableEntityTypes = entityTypes
-                .Where(et => et.ClrType != null && typeof(IDeletableEntity).IsAssignableFrom(et.ClrType));
+                .Where(et => et.ClrType != null && typeof(IDeletableEntity).IsAssignableFrom(et.ClrType))
+                .Where(et => et.BaseType == null || !typeof(IDeletableEntity).IsAssignableFrom(et.BaseType.ClrType));
             foreach (var deletableEntityType in deletableEntityTypes)
             {
                 var method = SetIsDeletedQueryFilterMethod.MakeGenericMethod(deletableEntityType.ClrType);
