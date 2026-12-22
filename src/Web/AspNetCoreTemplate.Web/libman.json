@@ -3,7 +3,7 @@
   "defaultProvider": "jsdelivr",
   "libraries": [
     {
-      "library": "jquery@4.0.0",
+      "library": "jquery@4.1.0",
       "destination": "wwwroot/lib/jquery/",
       "files": [
         "dist/jquery.min.js",
@@ -11,7 +11,7 @@
       ]
     },
     {
-      "library": "bootstrap@5.3.8",
+      "library": "bootstrap@5.3.9",
       "destination": "wwwroot/lib/bootstrap/",
       "files": [
         "dist/css/bootstrap.css",
