@@ -51,7 +51,7 @@ Install the template from [NuGet](https://www.nuget.org/packages/AspNetCoreTempl
 dotnet new install AspNetCoreTemplate
 ```
 
-Create a project from it. Every `AspNetCoreTemplate` occurrence in file names, namespaces and the database name is replaced with your project name:
+Create a project from it. Every `AspNetCoreTemplate` occurrence in file names, namespaces and the database name is replaced with your project name (characters that are not allowed in a namespace become `_`, so `My-App` gives `My_App`):
 
 ```powershell
 dotnet new aspnet-core -n YourProjectName -o YourProjectName

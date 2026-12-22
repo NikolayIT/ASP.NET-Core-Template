@@ -8,8 +8,15 @@
   "identity": "AspNetCore.Template",
   "name": "ASP.NET Core Template",
   "shortName": "aspnet-core",
-  "sourceName": "AspNetCoreTemplate",
   "symbols": {
+    "projectName": {
+      "type": "derived",
+      "description": "The project name as a valid namespace (My-App becomes My_App), used in the files and for the file names, which would not match otherwise.",
+      "valueSource": "name",
+      "valueTransform": "safe_namespace",
+      "replaces": "AspNetCoreTemplate",
+      "fileRename": "AspNetCoreTemplate"
+    },
     "skipRestore": {
       "type": "parameter",
       "datatype": "bool",
